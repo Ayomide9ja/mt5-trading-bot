@@ -1,5 +1,16 @@
 # Changelog
 
+## ICT v2 research — 2026-12-19
+
+- Built `backtest/ict_backtest.py`: mechanical ICT liquidity-sweep
+  reversal model (kill zones, pool sweep, displacement/MSS, FVG midpoint
+  entry, premium/discount, opposing-liquidity target ≥2R).
+- Backtested 2023–2026 Dukascopy M15: EUR/USD 45 trades PF 0.69
+  (-0.246R), GBP/USD 56 trades PF 1.04 (+0.028R, t=0.13), XAU/USD
+  50 trades PF 0.69 (-0.219R). All ablations negative.
+- Verdict: fails the gate, no EA built from it, no forward test.
+  See `docs/ICT_V2_RESULTS.md`.
+
 ## Backtest report — 2026-12-19
 
 - First real-data backtest (Dukascopy EUR/USD M15, 2023–2026, 98,805 bars):

@@ -17,6 +17,8 @@ Built 19 Dec 2026 for Ayomide, from scratch, **demo first**.
 | `backtest/backtest.py` | Offline approximation for MT5-exported M15 CSV data |
 | `docs/STRATEGY.md` | Deep dive: why each filter exists, the maths, known weaknesses |
 | `docs/BACKTEST_RESULTS.md` | First real-data backtest (2023–2026): v1 fails, do not forward-test as-is |
+| `backtest/ict_backtest.py` | ICT v2 research: liquidity-sweep + MSS + FVG reversal model |
+| `docs/ICT_V2_RESULTS.md` | ICT v2 backtest (EUR/GBP/XAU 2023–2026): also fails the gate, no EA built |
 | `docs/TEST_PLAN.md` | Backtest → demo forward-test → go/no-go criteria |
 | `docs/TRADE_JOURNAL.csv` | Journal template for grading every demo trade |
 
