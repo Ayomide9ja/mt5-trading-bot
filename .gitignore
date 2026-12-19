@@ -1,0 +1,17 @@
+# Compiled MT5 binaries and logs
+*.ex5
+*.log
+
+# Local packages and Python artifacts
+*.zip
+__pycache__/
+*.py[cod]
+
+# Never commit credentials or account data
+.env
+*.env
+*credentials*
+*password*
+*secret*
+accounts*.csv
+trade_history*.csv
