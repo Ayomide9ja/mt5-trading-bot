@@ -1,11 +1,18 @@
-# KaiTrendPullback — MT5 demo-first trading bot (v1)
+# MT5 Trading Bot — by Ayomide Olaniran Timothy
 
-Built 19 Dec 2026 for Ayomide, from scratch, **demo first**.
+I'm **Ayomide Olaniran Timothy**, an AWS Cloud / DevOps engineer in Lagos,
+Nigeria. This is my personal MT5 trading-bot research project: I build
+rules-based Expert Advisors, backtest them on real historical data, and
+only forward-test on demo what survives. No martingale, no grid, no
+"perfect" bot claims — if my own evidence says a model has no edge, I
+kill it and write down why. Every result in this repo, good or bad, is
+mine and reproducible from the code here.
 
-> No bot trades perfectly. This one's job is narrower and honest: test whether
-> a simple, rules-based trend-pullback strategy has a positive expectancy after
-> spread, with risk capped tightly enough that being wrong is survivable.
-> If the evidence says no edge, we kill it or redesign it — we don't fund it.
+My current candidate is a gold/silver H4 trend system with my
+profit-lock rule: once price moves +0.3% in my favour the stop trails
+0.2% behind the peak, take-profit at +0.5%, with a 5% daily drawdown
+halt and a 20% max drawdown halt (`Experts/MetalsTrendProfitLock.mq5`,
+demo first).
 
 ## What's in here
 
@@ -25,6 +32,12 @@ Built 19 Dec 2026 for Ayomide, from scratch, **demo first**.
 | `docs/V3_TREND_RESULTS.md` | Trend following: FX negative, gold positive dev+validation but below gate |
 | `docs/TRADEWITHKENE_AUDIT.md` | Telegram signal channel audit: claimed 60–90% win rate vs ~52–54% in own summaries |
 | `docs/GOLD_INTRADAY_10PCT_MONTH.md` | 10–20%/month target: three gold intraday models all negative; required-R arithmetic |
+| `docs/V3_TREND_MORE_MARKETS.md` | Frozen trend rules on silver/USD-JPY/AUD-USD: silver confirms gold, FX fails |
+| `Experts/MetalsTrendProfitLock.mq5` | My gold/silver trend EA with +0.3% profit lock, +0.5% TP, 5% daily / 20% max drawdown halts |
+| `presets/XAUUSD_H4_profitlock_demo.set` | My demo inputs for gold |
+| `presets/XAGUSD_H4_profitlock_demo.set` | My demo inputs for silver |
+| `backtest/profit_lock_research.py` | Profit-lock exit research vs baseline exits |
+| `docs/PROFIT_LOCK_RESULTS.md` | Profit-lock test: win rate 75-86%, smoother but lower total than baseline |
 | `docs/TEST_PLAN.md` | Backtest → demo forward-test → go/no-go criteria |
 | `docs/TRADE_JOURNAL.csv` | Journal template for grading every demo trade |
 
@@ -48,7 +61,7 @@ Changing that is a deliberate decision we make together, after evidence.
 1. Open MT5 → **File → Open Data Folder** → `MQL5/Experts/`.
 2. Copy `KaiTrendPullback.mq5` there.
 3. Open it in **MetaEditor** and press **F7** to compile. Fix/report any
-   compile errors back to Kai — do not trade an EA that compiled with warnings
+   compile errors back to me — do not trade an EA that compiled with warnings
    you don't understand.
 4. In MT5, open a **demo** account, open **EURUSD M15**, drag the EA onto the
    chart, load `presets/EURUSD_M15_demo.set` in the Inputs tab.
@@ -80,7 +93,7 @@ python3 backtest/backtest.py --self-test   # synthetic data, code check only
 
 - Demo until the criteria in `docs/TEST_PLAN.md` are met. No exceptions for
   "it's been winning this week."
-- Never share MT5/broker passwords with Kai (or anyone). Kai writes and
-  reviews the bot; Ayomide attaches it and controls the account.
+- Never share MT5/broker passwords with anyone. I attach the EA and
+  control my own account.
 - Any parameter change gets logged with a reason and re-tested out-of-sample.
 - If it loses on demo, that's the system working — it cost us nothing to learn.

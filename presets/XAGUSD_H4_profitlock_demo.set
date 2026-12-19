@@ -1,0 +1,15 @@
+RiskPercent=0.5
+DailyDrawdownPct=5.0
+MaxDrawdownPct=20.0
+CloseOnDailyHalt=true
+CloseOnMaxHalt=true
+EntryChannel=20
+ExitChannel=10
+StopATR=2.0
+MaxSpreadPoints=0
+UseProfitLock=true
+LockActivationPct=0.3
+TrailDistancePct=0.2
+TakeProfitPct=0.5
+DemoOnly=true
+MagicNumber=20261220

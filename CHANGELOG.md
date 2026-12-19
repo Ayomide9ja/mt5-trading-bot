@@ -1,5 +1,25 @@
 # Changelog
 
+## MetalsTrendProfitLock EA + personalized README — 2026-12-19
+
+- Built `Experts/MetalsTrendProfitLock.mq5` to Ayomide's spec: gold/
+  silver H4 Donchian entries, profit lock at +0.3% (trail 0.2%),
+  TP +0.5%, 5% daily drawdown halt, 20% max drawdown halt, 0.5%
+  risk, DemoOnly. Presets for XAUUSD/XAGUSD.
+- Profit-lock exit test: win rate 75–86% and smoother equity, but
+  M15-path total +38R (0.2% trail) vs baseline +72.7R over 8 years;
+  H4-bar PF 1.55–1.93 was a bar-extreme artefact. See
+  `docs/PROFIT_LOCK_RESULTS.md`.
+- README rewritten in Ayomide's voice as author.
+
+## v3 trend on more markets — 2026-12-19
+
+- Frozen H4 Donchian rules on silver, USD/JPY, AUD/USD: silver
+  positive both periods (PF 1.16 / 1.27), USD/JPY flat, AUD/USD
+  PF 0.71 / 0.67. Gold+silver pooled PF 1.18, +0.103R, t=1.29 —
+  suggestive, below gate. FX pooled PF 0.85; do not run on FX.
+- See `docs/V3_TREND_MORE_MARKETS.md`.
+
 ## Gold intraday 10%/month research — 2026-12-19
 
 - Tested three predeclared gold intraday families (London breakout,
