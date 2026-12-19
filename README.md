@@ -15,6 +15,7 @@ Built 19 Dec 2026 for Ayomide, from scratch, **demo first**.
 | `presets/EURUSD_M15_demo.set` | Starting inputs for EURUSD |
 | `presets/XAUUSD_M15_demo.set` | Starting inputs for Gold (only after EURUSD behaves) |
 | `backtest/backtest.py` | Offline approximation for MT5-exported M15 CSV data |
+| `docs/STRATEGY.md` | Deep dive: why each filter exists, the maths, known weaknesses |
 | `docs/TEST_PLAN.md` | Backtest → demo forward-test → go/no-go criteria |
 | `docs/TRADE_JOURNAL.csv` | Journal template for grading every demo trade |
 
