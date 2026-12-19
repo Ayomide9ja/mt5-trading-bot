@@ -24,6 +24,7 @@ Built 19 Dec 2026 for Ayomide, from scratch, **demo first**.
 | `backtest/trend_backtest.py` | v3 research: H4 Donchian trend-following breakout model |
 | `docs/V3_TREND_RESULTS.md` | Trend following: FX negative, gold positive dev+validation but below gate |
 | `docs/TRADEWITHKENE_AUDIT.md` | Telegram signal channel audit: claimed 60–90% win rate vs ~52–54% in own summaries |
+| `docs/GOLD_INTRADAY_10PCT_MONTH.md` | 10–20%/month target: three gold intraday models all negative; required-R arithmetic |
 | `docs/TEST_PLAN.md` | Backtest → demo forward-test → go/no-go criteria |
 | `docs/TRADE_JOURNAL.csv` | Journal template for grading every demo trade |
 

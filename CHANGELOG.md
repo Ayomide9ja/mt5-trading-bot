@@ -1,5 +1,13 @@
 # Changelog
 
+## Gold intraday 10%/month research — 2026-12-19
+
+- Tested three predeclared gold intraday families (London breakout,
+  New York breakout, intraday Donchian+EMA200) on 2023–2026 and
+  2019–2022: all negative after spread in both periods.
+- 10%/month needs +5R/month at 2% risk; best candidate averages
+  ~+0.32R/month. See `docs/GOLD_INTRADAY_10PCT_MONTH.md`.
+
 ## TradeWithKene channel audit — 2026-12-19
 
 - Audited public Telegram channel t.me/Tradewithkene at Ayomide's
