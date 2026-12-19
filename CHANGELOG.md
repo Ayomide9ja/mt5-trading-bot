@@ -1,5 +1,13 @@
 # Changelog
 
+## Grid/martingale simulation — 2026-12-19
+
+- Simulated viral "$20 to $1,000" grid/martingale gold bot style on
+  Dukascopy XAU/USD M5 2023–2026: 1,001 fresh $20 starts, 30-day horizon.
+- Video-style settings: 0% reached $1,000, 100% blew up, median 0.1 days
+  to blow. Gentlest settings: 1.3% reached $1,000, 98.6% blew up.
+- See `docs/GRID_MARTINGALE_SIM.md`. Risk illustration only, not an EA.
+
 ## ICT v2 research — 2026-12-19
 
 - Built `backtest/ict_backtest.py`: mechanical ICT liquidity-sweep
