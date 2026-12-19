@@ -6,6 +6,10 @@
 *.zip
 __pycache__/
 *.py[cod]
+.venv/
+
+# Downloaded market data (re-download to reproduce backtests)
+backtest/data/
 
 # Never commit credentials or account data
 .env

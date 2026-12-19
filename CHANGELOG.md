@@ -1,5 +1,14 @@
 # Changelog
 
+## Backtest report — 2026-12-19
+
+- First real-data backtest (Dukascopy EUR/USD M15, 2023–2026, 98,805 bars):
+  v1 fails decisively after spread (2,207 trades, profit factor 0.76,
+  expectancy -0.137R; zero-spread expectancy ≈ 0, i.e. no gross edge).
+- No forward/demo test has been run, and v1 should not be forward-tested
+  as-is. See `docs/BACKTEST_RESULTS.md` for method, yearly breakdown,
+  sensitivities, and what a v2 must fix.
+
 ## v1.00 — 2026-12-19
 
 Initial demo-first release of KaiTrendPullback.
