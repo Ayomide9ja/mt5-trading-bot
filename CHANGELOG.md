@@ -1,5 +1,16 @@
 # Changelog
 
+## TradeWithKene channel audit — 2026-12-19
+
+- Audited public Telegram channel t.me/Tradewithkene at Ayomide's
+  request: sampled windows across 2026, full detail 10–18 Dec, all
+  weekly summaries found by search.
+- Channel's own summaries: 86-trade sample, 45W/39L/2 flat = 52–54%
+  win rate, contradicting 60–90% claims; pip totals inflated by
+  summing across 2–3 positions; arithmetic errors and upward
+  revisions found. Discretionary gold/JPY scalping, no codable method.
+- See `docs/TRADEWITHKENE_AUDIT.md`.
+
 ## v3 trend-following research — 2026-12-19
 
 - H4 Donchian breakout model (20-bar entry, 10-bar exit, 2xATR stop),

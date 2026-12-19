@@ -23,6 +23,7 @@ Built 19 Dec 2026 for Ayomide, from scratch, **demo first**.
 | `docs/GRID_MARTINGALE_SIM.md` | 1,001 fresh $20 starts on gold: 98.6–100% blow-up, claim is survivorship |
 | `backtest/trend_backtest.py` | v3 research: H4 Donchian trend-following breakout model |
 | `docs/V3_TREND_RESULTS.md` | Trend following: FX negative, gold positive dev+validation but below gate |
+| `docs/TRADEWITHKENE_AUDIT.md` | Telegram signal channel audit: claimed 60–90% win rate vs ~52–54% in own summaries |
 | `docs/TEST_PLAN.md` | Backtest → demo forward-test → go/no-go criteria |
 | `docs/TRADE_JOURNAL.csv` | Journal template for grading every demo trade |
 
