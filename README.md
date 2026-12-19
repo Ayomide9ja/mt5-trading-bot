@@ -21,6 +21,8 @@ Built 19 Dec 2026 for Ayomide, from scratch, **demo first**.
 | `docs/ICT_V2_RESULTS.md` | ICT v2 backtest (EUR/GBP/XAU 2023–2026): also fails the gate, no EA built |
 | `backtest/grid_martingale_sim.py` | Risk simulation of viral "$20 to $1,000" grid/martingale gold bots |
 | `docs/GRID_MARTINGALE_SIM.md` | 1,001 fresh $20 starts on gold: 98.6–100% blow-up, claim is survivorship |
+| `backtest/trend_backtest.py` | v3 research: H4 Donchian trend-following breakout model |
+| `docs/V3_TREND_RESULTS.md` | Trend following: FX negative, gold positive dev+validation but below gate |
 | `docs/TEST_PLAN.md` | Backtest → demo forward-test → go/no-go criteria |
 | `docs/TRADE_JOURNAL.csv` | Journal template for grading every demo trade |
 

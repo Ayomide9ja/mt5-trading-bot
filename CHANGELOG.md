@@ -1,5 +1,16 @@
 # Changelog
 
+## v3 trend-following research — 2026-12-19
+
+- H4 Donchian breakout model (20-bar entry, 10-bar exit, 2xATR stop),
+  rules predeclared, tested on 2023–2026 dev and untouched 2019–2022
+  validation data for EUR/USD, GBP/USD, XAU/USD.
+- FX negative in both periods. Gold positive in both (dev PF 1.21,
+  validation PF 1.10; combined 358 trades PF 1.15, +0.086R, t=0.79) —
+  first candidate not dead, still below the PF 1.25 gate.
+- No EA/demo yet. Next: same frozen rules on more markets.
+  See `docs/V3_TREND_RESULTS.md`.
+
 ## Grid/martingale simulation — 2026-12-19
 
 - Simulated viral "$20 to $1,000" grid/martingale gold bot style on
