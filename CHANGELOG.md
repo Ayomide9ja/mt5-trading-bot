@@ -1,5 +1,13 @@
 # Changelog
 
+## Real-tick test plan — 2026-12-20
+
+- Ayomide chose real-tick Strategy Tester runs before a $10,000 demo
+  forward test ($10k to $50k target shown unrealistic: 5x needs
+  ~200R at 2% risk vs ~9R/year backtested). Added
+  `docs/REAL_TICK_TEST_PLAN.md` and baseline-exit presets for
+  XAUUSD/XAGUSD; four-run matrix with pass/fail gate.
+
 ## MetalsTrendProfitLock EA + personalized README — 2026-12-19
 
 - Built `Experts/MetalsTrendProfitLock.mq5` to Ayomide's spec: gold/
