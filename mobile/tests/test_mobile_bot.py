@@ -68,6 +68,26 @@ def test_connect_demo_only_and_validation():
     assert sid is None and err
 
 
+
+
+def test_metaapi_secure_flow_never_sends_password():
+    from metaapi_client import MetaApiClient
+    calls = []
+    def fake(method, path, body=None, headers=None):
+        calls.append((method, path, body))
+        if path == "/users/current/accounts":
+            assert "password" not in body and "login" not in body
+            assert body["platform"] == "mt5"
+            return 201, {"id": "acct-1", "state": "DRAFT"}
+        assert "configuration-link" in path
+        return 200, {"configurationLink": "https://metaapi.cloud/configure-x"}
+    client = MetaApiClient(token="test-token", transport=fake)
+    out = client.connect_demo("ICMarketsSC-Demo")
+    assert out["metaapi_account_id"] == "acct-1"
+    assert out["configuration_link"].startswith("https://")
+    assert len(calls) == 2
+
+
 if __name__ == "__main__":
     for name, fn in sorted(globals().items()):
         if name.startswith("test_"):

@@ -15,6 +15,7 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 
 from risk import RiskGuard
+from metaapi_client import MetaApiClient, MetaApiError
 
 FRONTEND = Path(__file__).parent.parent / "frontend" / "index.html"
 ACCOUNTS = {}   # session_id -> account state (prototype: in-memory)
@@ -26,11 +27,20 @@ def connect_account(server, login, account_type):
     if not server or not str(login).isdigit():
         return None, "Enter the exact broker server name and numeric MT5 login."
     session_id = secrets.token_urlsafe(16)
-    dry_run = not os.environ.get("METAAPI_TOKEN")
+    client = MetaApiClient()
+    extra = {}
+    if client.configured:
+        try:
+            extra = client.connect_demo(server)
+        except MetaApiError as e:
+            return None, f"MetaApi: {e}"
+        status = "awaiting-secure-configuration"
+    else:
+        status = "dry-run-connected"
     ACCOUNTS[session_id] = {
         "server": server, "login": str(login), "type": account_type,
-        "status": "dry-run-connected" if dry_run else "connecting",
-        "guard": RiskGuard(), "equity": 10000.0, "positions": [],
+        "status": status, "guard": RiskGuard(), "equity": 10000.0,
+        "positions": [], **extra,
     }
     return session_id, None
 
@@ -84,9 +94,12 @@ class Handler(BaseHTTPRequestHandler):
                 data.get("login", ""), data.get("account_type", "demo"))
             if err:
                 return self._json(400, {"error": err})
+            acct = ACCOUNTS[session_id]
             return self._json(200, {"session_id": session_id,
-                                    "status": ACCOUNTS[session_id]["status"],
-                                    "next": "Complete the secure password step with the cloud provider."})
+                                    "status": acct["status"],
+                                    "configuration_link": acct.get("configuration_link"),
+                                    "next": "Open the secure configuration link and enter "
+                                            "your MT5 login and password there."})
         if self.path in ("/pause", "/resume", "/disconnect"):
             acct = ACCOUNTS.get(data.get("session_id", ""))
             if not acct:

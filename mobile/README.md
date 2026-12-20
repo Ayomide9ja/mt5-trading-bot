@@ -52,6 +52,8 @@ Phone (this web app)
 | Path | What it is |
 |---|---|
 | `frontend/index.html` | Mobile web app: connect form, dashboard, kill switch |
+| `backend/metaapi_client.py` | MetaApi secure configuration-link client |
+| `docs/METAAPI_SETUP.md` | MetaApi account/token setup steps |
 | `backend/app.py` | Backend API (stdlib only): health, connect, status, pause |
 | `backend/strategy.py` | My trend + profit-lock logic in Python |
 | `backend/risk.py` | Per-account drawdown guards and position sizing |

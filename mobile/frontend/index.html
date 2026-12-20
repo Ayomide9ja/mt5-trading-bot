@@ -80,6 +80,7 @@ $('connectBtn').onclick = async () => {
     login: $('login').value, account_type: $('type').value});
   if (code !== 200) { $('err').textContent = s.error; return; }
   sessionId = s.session_id;
+  if (s.configuration_link) window.open(s.configuration_link, '_blank');
   $('connectCard').classList.add('hidden');
   $('dashCard').classList.remove('hidden');
   refresh(); setInterval(refresh, 5000);

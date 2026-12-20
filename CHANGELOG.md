@@ -1,5 +1,15 @@
 # Changelog
 
+## MetaApi secure connection — 2026-12-20
+
+- Ayomide chose MetaApi demo setup next. Implemented
+  `mobile/backend/metaapi_client.py`: DRAFT account + secure
+  configuration link flow (credentials entered on MetaApi page,
+  never on my backend), wired into `POST /connect` and the mobile
+  app; setup guide in `mobile/docs/METAAPI_SETUP.md`. Tests pass
+  including a mock-transport test asserting no password/login is
+  sent. Live connection pending MetaApi account + token.
+
 ## MT5 Mobile Connect prototype — 2026-12-20
 
 - Ayomide asked for a bot people can connect to MT5 from a mobile
