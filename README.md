@@ -37,6 +37,7 @@ demo first).
 | `presets/XAUUSD_H4_profitlock_demo.set` | My demo inputs for gold |
 | `presets/XAGUSD_H4_profitlock_demo.set` | My demo inputs for silver |
 | `backtest/profit_lock_research.py` | Profit-lock exit research vs baseline exits |
+| `docs/IMPROVEMENT_RESEARCH.md` | Predeclared 13-variant improvement study: daily-EMA50 and chandelier trail beat baseline both periods |
 | `docs/PROFIT_LOCK_RESULTS.md` | Profit-lock test: win rate 75-86%, smoother but lower total than baseline |
 | `mobile/README.md` | My MT5 Mobile Connect: phone connect flow, cloud bot, demo-only prototype |
 | `docs/REAL_TICK_TEST_PLAN.md` | My real-tick Strategy Tester plan: four runs, pass/fail gate before $10k demo |

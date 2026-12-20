@@ -1,5 +1,18 @@
 # Changelog
 
+## Improvement study — 2026-12-20
+
+- Ayomide paused live/demo connection until January 2027 and asked
+  to keep backtesting and improving the bot. Ran a predeclared
+  13-variant study (`backtest/improvement_research.py`,
+  `docs/IMPROVEMENT_RESEARCH.md`): baseline replicated (PF
+  1.13/1.24 by period); daily-EMA50 filter (PF 1.25/1.38, +94.2R),
+  chandelier 3xATR trail (PF 1.15/1.33, +93.1R, lower DD) and
+  long-only (PF 1.16/1.64, bull-market caveat) beat baseline in
+  both periods; channel/stop neighbours showed no plateau;
+  correlation cap and breakeven-1R failed. Combination test and
+  real-tick gate still required; no profit promised.
+
 ## Ownership and admin monitoring — 2026-12-20
 
 - Ayomide asked about backend access, ownership in his name,
