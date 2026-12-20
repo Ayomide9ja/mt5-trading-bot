@@ -65,6 +65,22 @@ class Handler(BaseHTTPRequestHandler):
         elif self.path == "/health":
             self._json(200, {"ok": True, "service": "mt5-mobile-connect",
                              "mode": "dry-run" if not os.environ.get("METAAPI_TOKEN") else "metaapi"})
+        elif self.path == "/admin":
+            # Ayomide's monitoring dashboard; requires his ADMIN_TOKEN.
+            token = os.environ.get("ADMIN_TOKEN", "")
+            if not token or self.headers.get("X-Admin-Token") != token:
+                return self._json(401, {"error": "admin token required"})
+            rows = [{"server": a["server"], "login": a["login"],
+                     "status": a["status"], "equity": a["equity"],
+                     "positions": len(a["positions"]),
+                     "can_trade": a["guard"].can_trade(),
+                     "paused": a["guard"].paused,
+                     "daily_halted": a["guard"].daily_halted,
+                     "max_halted": a["guard"].max_halted,
+                     "metaapi_account_id": a.get("metaapi_account_id")}
+                    for a in ACCOUNTS.values()]
+            self._json(200, {"owner": "Ayomide Olaniran Timothy",
+                             "accounts": len(rows), "rows": rows})
         elif self.path.startswith("/status/"):
             acct = ACCOUNTS.get(self.path.split("/", 2)[2])
             if not acct:

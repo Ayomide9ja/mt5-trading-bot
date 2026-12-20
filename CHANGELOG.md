@@ -1,5 +1,14 @@
 # Changelog
 
+## Ownership and admin monitoring — 2026-12-20
+
+- Ayomide asked about backend access, ownership in his name,
+  monitoring, future paid service, and whether the bot trades on
+  the website. Added `mobile/docs/OWNERSHIP_AND_MONITORING.md`
+  (concept, hosting/domain/secrets in his name, paid-service
+  roadmap), token-protected `GET /admin` dashboard, Dockerfile
+  and `.env.example` for deployment under his accounts.
+
 ## MetaApi secure connection — 2026-12-20
 
 - Ayomide chose MetaApi demo setup next. Implemented
