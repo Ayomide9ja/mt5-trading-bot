@@ -38,6 +38,7 @@ demo first).
 | `presets/XAGUSD_H4_profitlock_demo.set` | My demo inputs for silver |
 | `backtest/profit_lock_research.py` | Profit-lock exit research vs baseline exits |
 | `docs/PROFIT_LOCK_RESULTS.md` | Profit-lock test: win rate 75-86%, smoother but lower total than baseline |
+| `mobile/README.md` | My MT5 Mobile Connect: phone connect flow, cloud bot, demo-only prototype |
 | `docs/REAL_TICK_TEST_PLAN.md` | My real-tick Strategy Tester plan: four runs, pass/fail gate before $10k demo |
 | `docs/TEST_PLAN.md` | Backtest → demo forward-test → go/no-go criteria |
 | `docs/TRADE_JOURNAL.csv` | Journal template for grading every demo trade |

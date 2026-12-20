@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ayomide's MT5 Mobile Connect</title>
+<style>
+  body{font-family:system-ui,sans-serif;margin:0;background:#0b1220;color:#e8eef7}
+  main{max-width:430px;margin:0 auto;padding:20px}
+  h1{font-size:22px} .sub{color:#9fb3cc;font-size:14px}
+  .card{background:#141e33;border:1px solid #24365a;border-radius:14px;padding:16px;margin:16px 0}
+  label{display:block;font-size:13px;color:#9fb3cc;margin:12px 0 4px}
+  input,select{width:100%;box-sizing:border-box;padding:12px;border-radius:10px;
+    border:1px solid #2c4470;background:#0e1830;color:#e8eef7;font-size:16px}
+  button{width:100%;padding:14px;border:0;border-radius:10px;font-size:16px;
+    font-weight:600;margin-top:14px;background:#f5b301;color:#141414}
+  button.secondary{background:#24365a;color:#e8eef7}
+  button.danger{background:#b3261e;color:#fff}
+  .row{display:flex;justify-content:space-between;padding:6px 0;font-size:15px}
+  .warn{font-size:13px;color:#f5b301} .err{color:#ff8a80;font-size:14px}
+  .hidden{display:none}
+</style>
+</head>
+<body>
+<main>
+  <h1>Ayomide's MT5 Mobile Connect</h1>
+  <p class="sub">Connect your MT5 <b>demo</b> account from your phone.
+  My gold/silver trend bot runs in the cloud — no PC needed.
+  0.5% risk per trade, 5% daily halt, 20% max drawdown halt.</p>
+
+  <section class="card" id="connectCard">
+    <label>Broker server (exact name from MT5)</label>
+    <input id="server" placeholder="e.g. ICMarketsSC-Demo" autocomplete="off">
+    <label>MT5 login (account number)</label>
+    <input id="login" inputmode="numeric" placeholder="e.g. 12345678" autocomplete="off">
+    <label>Account type</label>
+    <select id="type"><option value="demo">Demo</option>
+      <option value="live">Live (locked until gates pass)</option></select>
+    <p class="warn">Never type your broker password here. The password
+    step happens only on the cloud provider's secure page.</p>
+    <p class="err" id="err"></p>
+    <button id="connectBtn">Connect my account</button>
+  </section>
+
+  <section class="card hidden" id="dashCard">
+    <div class="row"><span>Status</span><b id="status">—</b></div>
+    <div class="row"><span>Account</span><b id="acct">—</b></div>
+    <div class="row"><span>Equity</span><b id="equity">—</b></div>
+    <div class="row"><span>Bot trading</span><b id="canTrade">—</b></div>
+    <div class="row"><span>Open positions</span><b id="positions">0</b></div>
+    <button class="secondary" id="pauseBtn">Pause bot</button>
+    <button class="danger" id="disconnectBtn">Disconnect account</button>
+  </section>
+
+  <p class="sub">Demo first, always. This bot has no profit guarantee —
+  its honest backtest record is published in the GitHub repo.</p>
+</main>
+<script>
+let sessionId = null;
+const $ = id => document.getElementById(id);
+async function api(path, body) {
+  const r = await fetch(path, {method: body ? 'POST' : 'GET',
+    headers: {'Content-Type': 'application/json'},
+    body: body ? JSON.stringify(body) : undefined});
+  return [r.status, await r.json()];
+}
+async function refresh() {
+  if (!sessionId) return;
+  const [, s] = await api('/status/' + sessionId);
+  $('status').textContent = s.status;
+  $('acct').textContent = s.login + ' @ ' + s.server;
+  $('equity').textContent = '$' + Number(s.equity).toLocaleString();
+  $('canTrade').textContent = s.can_trade ? 'Yes' : 'Halted / paused';
+  $('positions').textContent = s.positions.length;
+  $('pauseBtn').textContent = s.paused ? 'Resume bot' : 'Pause bot';
+}
+$('connectBtn').onclick = async () => {
+  $('err').textContent = '';
+  const [code, s] = await api('/connect', {server: $('server').value,
+    login: $('login').value, account_type: $('type').value});
+  if (code !== 200) { $('err').textContent = s.error; return; }
+  sessionId = s.session_id;
+  $('connectCard').classList.add('hidden');
+  $('dashCard').classList.remove('hidden');
+  refresh(); setInterval(refresh, 5000);
+};
+$('pauseBtn').onclick = async () => {
+  const [, s] = await api('/status/' + sessionId);
+  await api(s.paused ? '/resume' : '/pause', {session_id: sessionId});
+  refresh();
+};
+$('disconnectBtn').onclick = async () => {
+  await api('/disconnect', {session_id: sessionId});
+  location.reload();
+};
+</script>
+</body>
+</html>

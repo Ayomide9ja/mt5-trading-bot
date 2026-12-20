@@ -1,5 +1,14 @@
 # Changelog
 
+## MT5 Mobile Connect prototype — 2026-12-20
+
+- Ayomide asked for a bot people can connect to MT5 from a mobile
+  phone by entering their login. MT5 mobile cannot run EAs, so the
+  bot runs in the cloud (MetaApi terminal) and the phone is the
+  remote control. Built `mobile/`: mobile web app, backend API,
+  Python strategy/risk port, tests (all passing, dry-run connect
+  verified). Demo-only; backend never receives broker passwords.
+
 ## Real-tick test plan — 2026-12-20
 
 - Ayomide chose real-tick Strategy Tester runs before a $10,000 demo
